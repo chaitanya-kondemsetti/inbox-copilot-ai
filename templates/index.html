@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inbox Copilot</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <!-- Credential gate -->
+  <div id="gate" class="gate">
+    <div class="gate-card">
+      <div class="gate-mark">IC</div>
+      <h1>Connect your inbox</h1>
+      <p class="gate-sub">Your credentials are sent once, kept only in this server's memory for the session, and are never written to disk. Closing the tab clears them.</p>
+
+      <form id="gate-form">
+        <label>
+          Gmail address
+          <input type="email" id="f-email" placeholder="you@gmail.com" autocomplete="off" required>
+        </label>
+        <label>
+          App password
+          <input type="password" id="f-app-password" placeholder="16-character app password" autocomplete="off" required>
+        </label>
+        <label>
+          Groq API key
+          <input type="password" id="f-groq-key" placeholder="gsk_..." autocomplete="off" required>
+        </label>
+        <button type="submit" id="gate-submit">Connect</button>
+        <p class="gate-error" id="gate-error"></p>
+      </form>
+
+      <details class="gate-help">
+        <summary>Where do I get these?</summary>
+        <ul>
+          <li><strong>App password</strong> — Google Account → Security → 2-Step Verification → App passwords.</li>
+          <li><strong>Groq API key</strong> — console.groq.com → API Keys.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark">IC</span>
+          <span class="brand-name">Inbox Copilot</span>
+        </div>
+      </div>
+
+      <nav class="actions">
+        <button class="action-btn" data-action="fetch">
+          <span class="dot dot-fetch"></span> Fetch latest email
+        </button>
+        <button class="action-btn" data-action="summarize">
+          <span class="dot dot-summarize"></span> Summarize
+        </button>
+        <button class="action-btn" data-action="spam">
+          <span class="dot dot-spam"></span> Check for spam
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status">
+          <span class="status-dot"></span> Connected
+        </div>
+        <button id="disconnect" class="disconnect-btn">Disconnect</button>
+      </div>
+    </aside>
+
+    <main class="chat">
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="msg msg-system">
+          <div class="msg-avatar">IC</div>
+          <div class="msg-body">
+            <p>Connected to your inbox. Use an action on the left, or just tell me what you want — fetch the newest unread email, summarize it, or check whether it's spam.</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer" class="composer">
+        <input type="text" id="composer-input" placeholder="Ask Inbox Copilot to fetch, summarize, or check spam…" autocomplete="off">
+        <button type="submit" aria-label="Send">↑</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

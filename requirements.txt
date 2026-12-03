@@ -1,0 +1,4 @@
+flask
+cryptography
+groq
+beautifulsoup4
