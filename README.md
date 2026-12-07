@@ -140,4 +140,4 @@ Contributions are welcome. Please open an issue to discuss major changes, then s
 
 ## License
 
-Distributed under the MIT License. Add a `LICENSE` file to your repository to apply it.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for the full license text.
